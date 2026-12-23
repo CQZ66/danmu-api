@@ -123,7 +123,7 @@ function shouldPreferWasm() {
 async function createWasmRuntime() {
   const [pkg, adOffsetPb, weightFormulaPb] = await Promise.all([
     import('@ani-uni/dan-any'),
-      [AD_OFFSET_PLUGIN_ID]: () => import('@dan-uni/dan-any/plugins/ad-offset').catch(() => null),
+    import('@ani-uni/dan-any/gen/dan_any/v3/ad_offset_pb.js').catch(() => null),
     import('@ani-uni/dan-any/gen/dan_any/v3/weight_formula_pb.js'),
   ]);
   const client = await pkg.createClient();
