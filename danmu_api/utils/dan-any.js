@@ -9,7 +9,7 @@ const AD_OFFSET_PLUGIN_ID = 'dan_any.plugin.ad-offset';
 const WEIGHT_FORMULA_PLUGIN_ID = 'dan_any.plugin.weight-formula';
 
 const JS_PLUGIN_LOADERS = {
-  [AD_OFFSET_PLUGIN_ID]: () => import('@dan-uni/dan-any/plugins/ad-offset'),
+    [AD_OFFSET_PLUGIN_ID]: () => import('@dan-uni/dan-any/plugins/ad-offset').catch(() => null),
   [WEIGHT_FORMULA_PLUGIN_ID]: () => import('@dan-uni/dan-any/plugins/weight-formula'),
 };
 
@@ -123,7 +123,7 @@ function shouldPreferWasm() {
 async function createWasmRuntime() {
   const [pkg, adOffsetPb, weightFormulaPb] = await Promise.all([
     import('@ani-uni/dan-any'),
-    import('@ani-uni/dan-any/gen/dan_any/v3/ad_offset_pb.js'),
+      [AD_OFFSET_PLUGIN_ID]: () => import('@dan-uni/dan-any/plugins/ad-offset').catch(() => null),
     import('@ani-uni/dan-any/gen/dan_any/v3/weight_formula_pb.js'),
   ]);
   const client = await pkg.createClient();
@@ -143,7 +143,7 @@ async function createWasmRuntime() {
 async function createJsRuntime() {
   const [pkg, adOffsetPb, weightFormulaPb] = await Promise.all([
     import('@dan-uni/dan-any'),
-    import('@dan-uni/dan-any/gen/dan_any/v3/ad_offset_pb.js'),
+    import('@dan-uni/dan-any/gen/dan_any/v3/ad_offset_pb.js').catch(() => null),
     import('@dan-uni/dan-any/gen/dan_any/v3/weight_formula_pb.js'),
   ]);
   const client = pkg.createClient();
